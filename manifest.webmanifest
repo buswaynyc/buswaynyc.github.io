@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "Busway NYC",
+  "short_name": "Busway",
+  "description": "Track NYC buses, find nearby stops and follow a trip on the map.",
+  "scope": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#838e9f",
+  "theme_color": "#181b22",
+  "icons": [
+    {"src":"/busway-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"/busway-512.png","sizes":"512x512","type":"image/png"},
+    {"src":"/busway-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ],
+  "shortcuts": [
+    {"name":"Nearby stops","short_name":"Nearby","url":"/?panel=near"},
+    {"name":"Saved routes","short_name":"Saved","url":"/?panel=saved"},
+    {"name":"Search buses","short_name":"Search","url":"/?panel=search"}
+  ]
+}
