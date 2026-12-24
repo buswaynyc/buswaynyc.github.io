@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#181b22">
+  <meta name="theme-color" content="#ffffff">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Busway">
@@ -15,9 +15,11 @@
   <title>Busway NYC · New York City bus map</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48cmVjdCB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSIxMyIgZmlsbD0iI2ZmZGI0OCIvPjxwYXRoIGQ9Ik0xMiAzM1YxNFExMiA5IDI0IDlUMzYgMTRWMzNRMzYgMzYgMzMgMzZWMzlIMjlWMzZIMTlWMzlIMTVWMzZRMTIgMzYgMTIgMzNaIiBmaWxsPSIjMTAxNzFlIi8+PHJlY3QgeD0iMTUiIHk9IjE2IiB3aWR0aD0iMTgiIGhlaWdodD0iMTAiIHJ4PSIyIiBmaWxsPSIjZmZkYjQ4Ii8+PHBhdGggZD0iTTIxIDEzSDI3TTE2IDMxSDE4TTMwIDMxSDMyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmRiNDgiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K">
   <style>
-    html,body { height:100%; width:100%; margin:0; overflow:hidden; background:#181b22; color:#fafbfc; font:1rem system-ui,sans-serif }
+    html,body { height:100%; width:100%; margin:0; overflow:hidden; background:#ffffff; color:#132641; font:1rem system-ui,sans-serif }
     body { display:grid; place-items:center }
-    iframe { position:fixed; inset:0; width:100%; height:100%; border:0; display:block; background:#181b22 }
+    iframe { position:fixed; inset:0; width:100%; height:100%; border:0; display:block; background:#ffffff }
+    /* Match Busway's flush header across the phone's status area.
+       Keep the map controls clear of the camera and home indicator. */
     @supports (height: 100dvh) {
       body { height:100dvh }
       iframe {
@@ -26,7 +28,7 @@
         height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
       }
     }
-    a { color:#ffdf73 }
+    a { color:#0654b6 }
     p { margin:1.5rem; text-align:center; line-height:1.6 }
   </style>
 </head>
@@ -49,6 +51,17 @@
     frame.src = map.href;
     frame.addEventListener('load', () => document.getElementById('loading')?.remove(), {once:true});
     document.body.append(frame);
+    // The outer page owns the iOS safe area. Match the selected map theme
+    // without accepting arbitrary colors, navigation or commands.
+    window.addEventListener('message', event => {
+      if (event.origin !== map.origin || event.source !== frame.contentWindow) return;
+      if (event.data?.type !== 'busway-theme') return;
+      const color = event.data.color;
+      if (!['#ffffff', '#181a20', '#111d30'].includes(color)) return;
+      document.querySelector('meta[name="theme-color"]').content = color;
+      document.documentElement.style.backgroundColor = color;
+      document.body.style.backgroundColor = color;
+    });
   </script>
 </body>
 </html>

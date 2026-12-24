@@ -6,8 +6,8 @@
   "scope": "/",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#838e9f",
-  "theme_color": "#181b22",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {"src":"/busway-192.png","sizes":"192x192","type":"image/png"},
     {"src":"/busway-512.png","sizes":"512x512","type":"image/png"},
